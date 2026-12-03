@@ -56,4 +56,4 @@ vim.keymap.set("n", "<leader>dA", function()
 end, { desc = "Show all diagnostics in file", })
 
 --md keymaps
-vim.keymap.set("n", "<leader>D", ":Telescope lsp_document_symbols<CR>", opts)
+vim.keymap.set("n", "<leader>df", ":Telescope lsp_document_symbols<CR>", opts)
