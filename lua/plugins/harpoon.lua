@@ -26,11 +26,26 @@ return {
       })
 
       --add file
-      vim.keymap.set("n", "<leader>a", function()
+      vim.keymap.set("n", "<leader>A", function()
         harpoon:list():add()
         local current_file = vim.fn.expand("%:t")
         print("added " .. current_file .. " to harpoon list")
       end, { desc = "Add current file to harpoon file list" } )
+
+      --open harpoon file N in split / vsplit / new tab
+      local open_cmds = { x = "split", v = "vsplit", t = "tabedit" }
+      for key, cmd in pairs(open_cmds) do
+        for i = 1, 9 do
+          vim.keymap.set("n", "<leader>a" .. key .. i, function()
+            local item = harpoon:list():get(i)
+            if item then
+              vim.cmd(cmd .. " " .. vim.fn.fnameescape(item.value))
+            else
+              print("no harpoon file at slot " .. i)
+            end
+          end, { desc = "Harpoon file " .. i .. " in " .. cmd })
+        end
+      end
 
       --toggle menu
       vim.keymap.set("n", "+", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
